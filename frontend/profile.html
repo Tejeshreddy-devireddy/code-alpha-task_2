@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Profile | ConnectHub</title>
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+  <div class="app-container" id="profile-content">
+    <!-- Left Sidebar -->
+    <aside class="left-sidebar">
+      <div>
+        <div class="logo-container">
+          <i class="fa-solid fa-circle-nodes"></i>
+          <span class="logo-text">ConnectHub</span>
+        </div>
+
+        <nav>
+          <ul class="nav-links">
+            <li class="nav-item" id="nav-home">
+              <a href="index.html">
+                <i class="fa-solid fa-house"></i>
+                <span>Home</span>
+              </a>
+            </li>
+            <li class="nav-item" id="nav-explore">
+              <a href="explore.html">
+                <i class="fa-solid fa-compass"></i>
+                <span>Explore</span>
+              </a>
+            </li>
+            <li class="nav-item" id="nav-create-post">
+              <a href="create-post.html">
+                <i class="fa-solid fa-circle-plus"></i>
+                <span>Create Post</span>
+              </a>
+            </li>
+            <li class="nav-item" id="nav-notifications">
+              <a href="#" onclick="event.preventDefault(); window.showToast('Notifications: No new notifications.', 'info');">
+                <i class="fa-solid fa-bell"></i>
+                <span>Notifications</span>
+              </a>
+            </li>
+            <li class="nav-item" id="nav-messages">
+              <a href="#" onclick="event.preventDefault(); window.showToast('Messages: Inbox is empty.', 'info');">
+                <i class="fa-solid fa-envelope"></i>
+                <span>Messages</span>
+              </a>
+            </li>
+            <li class="nav-item" id="nav-bookmarks">
+              <a href="#" onclick="event.preventDefault(); if (window.loadFeed) { window.loadFeed('bookmarks'); document.querySelectorAll('.nav-links .nav-item').forEach(el=>el.classList.remove('active')); document.getElementById('nav-bookmarks').classList.add('active'); if(document.querySelector('.feed-title')) document.querySelector('.feed-title').textContent = 'Bookmarks'; } else { window.location.href = 'index.html?feed=bookmarks'; }">
+                <i class="fa-solid fa-bookmark"></i>
+                <span>Bookmarks</span>
+              </a>
+            </li>
+            <li class="nav-item" id="nav-profile">
+              <a href="profile.html">
+                <i class="fa-solid fa-user"></i>
+                <span>Profile</span>
+              </a>
+            </li>
+            <li class="nav-item" id="nav-settings">
+              <a href="#" onclick="event.preventDefault(); if (window.openProfileEditModal) { window.openProfileEditModal(); } else { window.showToast('Settings: Account options are up to date.', 'info'); }">
+                <i class="fa-solid fa-gear"></i>
+                <span>Settings</span>
+              </a>
+            </li>
+            <li class="nav-item">
+              <a href="#" id="logout-btn">
+                <i class="fa-solid fa-right-from-bracket"></i>
+                <span>Logout</span>
+              </a>
+            </li>
+          </ul>
+        </nav>
+      </div>
+
+      <div class="sidebar-user">
+        <img id="sidebar-user-avatar" src="uploads/default-avatar.png" alt="User avatar">
+        <div class="sidebar-user-info">
+          <div class="user-name" id="sidebar-user-name">Loading...</div>
+          <div class="user-handle" id="sidebar-user-handle">@loading</div>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Main Content Area -->
+    <main class="main-feed-container">
+      <!-- Profile Info Card -->
+      <div class="profile-card" id="profile-header-card">
+        <div style="text-align: center; padding: 20px;">
+          <i class="fa-solid fa-circle-notch fa-spin" style="font-size: 24px; color: var(--secondary-color);"></i>
+        </div>
+      </div>
+
+      <!-- User's Posts Feed -->
+      <h3 class="feed-title" style="margin-bottom: 8px; padding-left: 4px;">Posts</h3>
+      
+      <!-- Live Profile Feed Filter Bar -->
+      <div class="feed-filter-bar" style="margin-bottom: 16px;">
+        <i class="fa-solid fa-filter"></i>
+        <input type="text" id="feed-filter-input" placeholder="Filter this user's posts by word or hashtag...">
+        <button id="clear-filter-btn" style="display: none;" onclick="window.clearFeedFilter()" title="Clear filter">
+          <i class="fa-solid fa-xmark"></i>
+        </button>
+      </div>
+
+      <div class="feed-posts-list" id="profile-posts-list">
+        <div class="spinner-container">
+          <div class="spinner"></div>
+        </div>
+      </div>
+    </main>
+
+    <!-- Right Sidebar -->
+    <aside class="right-sidebar">
+      <!-- Search Input -->
+      <div class="search-widget">
+        <i class="fa-solid fa-magnifying-glass"></i>
+        <input type="text" class="global-search-input" placeholder="Search ConnectHub...">
+      </div>
+
+      <!-- Suggested Users Widget -->
+      <div class="widget-card">
+        <h3 class="widget-title">Who to follow</h3>
+        <div class="suggested-users-list" id="suggested-users-list">
+          <!-- Populated dynamically -->
+        </div>
+      </div>
+
+      <!-- Trending Widget -->
+      <div class="widget-card">
+        <h3 class="widget-title">Trending for you</h3>
+        <ul class="hashtags-list" id="hashtags-list">
+          <!-- Populated dynamically -->
+        </ul>
+      </div>
+
+      <!-- Activity Widget -->
+      <div class="widget-card">
+        <h3 class="widget-title">Recent Activity</h3>
+        <div class="activity-list" id="activity-list">
+          <!-- Populated dynamically -->
+        </div>
+      </div>
+    </aside>
+  </div>
+
+  <!-- Mobile Bottom Navigation Bar -->
+  <div class="mobile-nav-bar">
+    <a href="index.html" class="mobile-nav-item">
+      <i class="fa-solid fa-house"></i>
+      <span>Home</span>
+    </a>
+    <a href="explore.html" class="mobile-nav-item">
+      <i class="fa-solid fa-compass"></i>
+      <span>Explore</span>
+    </a>
+    <a href="create-post.html" class="mobile-nav-item">
+      <i class="fa-solid fa-circle-plus"></i>
+      <span>Create</span>
+    </a>
+    <a href="profile.html" class="mobile-nav-item active">
+      <i class="fa-solid fa-user"></i>
+      <span>Profile</span>
+    </a>
+    <a href="#" id="logout-btn-mobile" class="mobile-nav-item">
+      <i class="fa-solid fa-right-from-bracket"></i>
+      <span>Logout</span>
+    </a>
+  </div>
+
+  <!-- Edit Profile Modal -->
+  <div class="modal-overlay" id="edit-profile-modal">
+    <div class="modal-content">
+      <button class="modal-close-btn" id="close-profile-modal-btn" title="Close">
+        <i class="fa-solid fa-xmark"></i>
+      </button>
+      <h3 class="modal-title">Edit Profile</h3>
+      <form id="edit-profile-form">
+        <div style="text-align: center; margin-bottom: 20px;">
+          <div style="position: relative; display: inline-block; width: 90px; height: 90px;">
+            <img id="edit-avatar-preview" src="uploads/default-avatar.png" alt="Avatar Preview" style="width: 100%; height: 100%; border-radius: 50%; object-fit: cover;">
+            <div style="position: absolute; bottom: 0; right: 0; background: var(--secondary-color); color: white; width: 28px; height: 28px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 13px; cursor: pointer;" onclick="triggerAvatarUpload()">
+              <i class="fa-solid fa-camera"></i>
+            </div>
+          </div>
+          <input type="file" id="edit-profile-avatar-input" accept="image/*" style="display: none;">
+        </div>
+
+        <div class="modal-form-group">
+          <label for="edit-profile-name">Full Name</label>
+          <input type="text" id="edit-profile-name" required placeholder="Enter full name">
+        </div>
+
+        <div class="modal-form-group">
+          <label for="edit-profile-bio">Bio</label>
+          <textarea id="edit-profile-bio" maxlength="160" placeholder="Tell us about yourself..."></textarea>
+        </div>
+
+        <div class="modal-footer">
+          <button type="button" class="profile-btn" onclick="closeProfileEditModal()">Cancel</button>
+          <button type="submit" class="profile-btn primary">Save Changes</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Edit Post Modal (required for post updates on profile feed) -->
+  <div class="modal-overlay" id="edit-post-modal">
+    <div class="modal-content">
+      <button class="modal-close-btn" id="close-edit-modal-btn" title="Close">
+        <i class="fa-solid fa-xmark"></i>
+      </button>
+      <h3 class="modal-title">Edit Post</h3>
+      <form id="edit-post-form">
+        <div class="modal-form-group">
+          <label for="edit-post-textarea">Update Content</label>
+          <textarea id="edit-post-textarea" required placeholder="Edit post text..."></textarea>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="profile-btn" onclick="closeEditModal()">Cancel</button>
+          <button type="submit" class="profile-btn primary">Save Changes</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Scripts -->
+  <script src="js/api.js"></script>
+  <script src="js/auth.js"></script>
+  <script src="js/feed.js"></script>
+  <script src="js/main.js"></script>
+  <script src="js/profile.js"></script>
+</body>
+</html>

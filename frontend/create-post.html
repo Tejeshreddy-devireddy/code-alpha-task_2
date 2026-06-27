@@ -1,0 +1,268 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Create Post | ConnectHub</title>
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+  <div class="app-container">
+    <!-- Left Sidebar -->
+    <aside class="left-sidebar">
+      <div>
+        <div class="logo-container">
+          <i class="fa-solid fa-circle-nodes"></i>
+          <span class="logo-text">ConnectHub</span>
+        </div>
+
+        <nav>
+          <ul class="nav-links">
+            <li class="nav-item" id="nav-home">
+              <a href="index.html">
+                <i class="fa-solid fa-house"></i>
+                <span>Home</span>
+              </a>
+            </li>
+            <li class="nav-item" id="nav-explore">
+              <a href="explore.html">
+                <i class="fa-solid fa-compass"></i>
+                <span>Explore</span>
+              </a>
+            </li>
+            <li class="nav-item" id="nav-create-post">
+              <a href="create-post.html">
+                <i class="fa-solid fa-circle-plus"></i>
+                <span>Create Post</span>
+              </a>
+            </li>
+            <li class="nav-item" id="nav-notifications">
+              <a href="#" onclick="event.preventDefault(); window.showToast('Notifications: No new notifications.', 'info');">
+                <i class="fa-solid fa-bell"></i>
+                <span>Notifications</span>
+              </a>
+            </li>
+            <li class="nav-item" id="nav-messages">
+              <a href="#" onclick="event.preventDefault(); window.showToast('Messages: Inbox is empty.', 'info');">
+                <i class="fa-solid fa-envelope"></i>
+                <span>Messages</span>
+              </a>
+            </li>
+            <li class="nav-item" id="nav-bookmarks">
+              <a href="#" onclick="event.preventDefault(); if (window.loadFeed) { window.loadFeed('bookmarks'); document.querySelectorAll('.nav-links .nav-item').forEach(el=>el.classList.remove('active')); document.getElementById('nav-bookmarks').classList.add('active'); if(document.querySelector('.feed-title')) document.querySelector('.feed-title').textContent = 'Bookmarks'; } else { window.location.href = 'index.html?feed=bookmarks'; }">
+                <i class="fa-solid fa-bookmark"></i>
+                <span>Bookmarks</span>
+              </a>
+            </li>
+            <li class="nav-item" id="nav-profile">
+              <a href="profile.html">
+                <i class="fa-solid fa-user"></i>
+                <span>Profile</span>
+              </a>
+            </li>
+            <li class="nav-item" id="nav-settings">
+              <a href="#" onclick="event.preventDefault(); if (window.openProfileEditModal) { window.openProfileEditModal(); } else { window.showToast('Settings: Account options are up to date.', 'info'); }">
+                <i class="fa-solid fa-gear"></i>
+                <span>Settings</span>
+              </a>
+            </li>
+            <li class="nav-item">
+              <a href="#" id="logout-btn">
+                <i class="fa-solid fa-right-from-bracket"></i>
+                <span>Logout</span>
+              </a>
+            </li>
+          </ul>
+        </nav>
+      </div>
+
+      <div class="sidebar-user">
+        <img id="sidebar-user-avatar" src="uploads/default-avatar.png" alt="User avatar">
+        <div class="sidebar-user-info">
+          <div class="user-name" id="sidebar-user-name">Loading...</div>
+          <div class="user-handle" id="sidebar-user-handle">@loading</div>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Main Content Area -->
+    <main class="main-feed-container">
+      <div class="feed-header">
+        <h1 class="feed-title">Create Post</h1>
+      </div>
+
+      <!-- Main Create Post Box -->
+      <div class="create-post-card" style="margin-top: 10px;">
+        <form id="standalone-create-post-form">
+          <div class="create-post-input-row" style="align-items: flex-start;">
+            <img src="uploads/default-avatar.png" alt="Your Avatar" class="sidebar-avatar-img" id="create-post-avatar">
+            <div style="flex-grow: 1;">
+              <textarea id="post-textarea" maxlength="500" placeholder="What's on your mind? Share it with the world..." style="min-height: 150px; width: 100%; border: none; outline: none; font-size: 16px; resize: none; background: transparent; color: var(--text-color);"></textarea>
+              <div id="char-count" style="text-align: right; font-size: 12px; color: var(--text-muted); margin-top: 5px;">0 / 500</div>
+            </div>
+          </div>
+          
+          <!-- Image upload Preview Container -->
+          <div class="image-preview-container" id="post-image-preview-container" style="display: none; margin-top: 15px; position: relative;">
+            <img id="post-image-preview" src="#" alt="Upload Preview" style="max-height: 300px; width: 100%; object-fit: cover; border-radius: 12px;">
+            <button type="button" class="remove-image-btn" id="remove-preview-btn" title="Remove image" style="position: absolute; top: 10px; right: 10px; background: rgba(0,0,0,0.6); color: white; border: none; border-radius: 50%; width: 30px; height: 30px; display: flex; align-items: center; justify-content: center; cursor: pointer;">
+              <i class="fa-solid fa-xmark"></i>
+            </button>
+          </div>
+
+          <div class="create-post-actions" style="margin-top: 20px; display: flex; justify-content: space-between; align-items: center; border-top: 1px solid var(--border-color); padding-top: 15px;">
+            <!-- File upload triggering button -->
+            <button type="button" class="post-action-btn" onclick="document.getElementById('post-image-input').click()" title="Add Image" style="background: none; border: none; display: flex; align-items: center; gap: 8px; color: var(--secondary-color); cursor: pointer; font-weight: 500;">
+              <i class="fa-regular fa-image" style="font-size: 20px;"></i>
+              <span>Photo</span>
+            </button>
+            <input type="file" id="post-image-input" accept="image/*" style="display: none;">
+
+            <button type="submit" class="post-submit-btn" style="background: linear-gradient(135deg, var(--primary-color), var(--secondary-color)); color: white; border: none; padding: 10px 24px; border-radius: 30px; font-weight: 600; cursor: pointer;">Publish Post</button>
+          </div>
+        </form>
+      </div>
+    </main>
+
+    <!-- Right Sidebar -->
+    <aside class="right-sidebar">
+      <!-- Suggested Users Widget -->
+      <div class="widget-card">
+        <h3 class="widget-title">Who to follow</h3>
+        <div class="suggested-users-list" id="suggested-users-list">
+          <!-- Populated dynamically -->
+        </div>
+      </div>
+
+      <!-- Trending Widget -->
+      <div class="widget-card">
+        <h3 class="widget-title">Trending for you</h3>
+        <ul class="hashtags-list" id="hashtags-list">
+          <!-- Populated dynamically -->
+        </ul>
+      </div>
+    </aside>
+  </div>
+
+  <!-- Mobile Bottom Navigation Bar -->
+  <div class="mobile-nav-bar">
+    <a href="index.html" class="mobile-nav-item">
+      <i class="fa-solid fa-house"></i>
+      <span>Home</span>
+    </a>
+    <a href="explore.html" class="mobile-nav-item">
+      <i class="fa-solid fa-compass"></i>
+      <span>Explore</span>
+    </a>
+    <a href="create-post.html" class="mobile-nav-item active">
+      <i class="fa-solid fa-circle-plus"></i>
+      <span>Create</span>
+    </a>
+    <a href="profile.html" class="mobile-nav-item">
+      <i class="fa-solid fa-user"></i>
+      <span>Profile</span>
+    </a>
+    <a href="#" id="logout-btn-mobile" class="mobile-nav-item">
+      <i class="fa-solid fa-right-from-bracket"></i>
+      <span>Logout</span>
+    </a>
+  </div>
+
+  <!-- Scripts -->
+  <script src="js/api.js"></script>
+  <script src="js/auth.js"></script>
+  <script src="js/main.js"></script>
+  <script>
+    // Copy the sidebar avatar img to create post avatar for visual consistency
+    document.addEventListener('DOMContentLoaded', () => {
+      setTimeout(() => {
+        const user = JSON.parse(localStorage.getItem('user'));
+        const createAvatar = document.getElementById('create-post-avatar');
+        if (user && createAvatar) {
+          createAvatar.src = '/' + (user.profilePicture || 'uploads/default-avatar.png');
+        }
+      }, 500);
+
+      // Character count listener
+      const textarea = document.getElementById('post-textarea');
+      const charCount = document.getElementById('char-count');
+      if (textarea && charCount) {
+        textarea.addEventListener('input', () => {
+          const currentLength = textarea.value.length;
+          charCount.textContent = `${currentLength} / 500`;
+        });
+      }
+
+      // Preview selected image
+      const imageInput = document.getElementById('post-image-input');
+      const previewContainer = document.getElementById('post-image-preview-container');
+      const previewImage = document.getElementById('post-image-preview');
+      const removePreviewBtn = document.getElementById('remove-preview-btn');
+
+      if (imageInput && previewContainer && previewImage) {
+        imageInput.addEventListener('change', () => {
+          if (imageInput.files && imageInput.files[0]) {
+            const reader = new FileReader();
+            reader.onload = (e) => {
+              previewImage.src = e.target.result;
+              previewContainer.style.display = 'block';
+            };
+            reader.readAsDataURL(imageInput.files[0]);
+          } else {
+            previewContainer.style.display = 'none';
+          }
+        });
+      }
+
+      if (removePreviewBtn && imageInput && previewContainer) {
+        removePreviewBtn.addEventListener('click', () => {
+          imageInput.value = '';
+          previewContainer.style.display = 'none';
+        });
+      }
+
+      // Handle form submit
+      const form = document.getElementById('standalone-create-post-form');
+      if (form) {
+        form.addEventListener('submit', async (e) => {
+          e.preventDefault();
+          if (textarea.value.trim() === '' && (!imageInput.files || imageInput.files.length === 0)) {
+            if (window.showToast) window.showToast('Please add text content or an image', 'error');
+            return;
+          }
+
+          const formData = new FormData();
+          formData.append('content', textarea.value.trim());
+          if (imageInput.files[0]) {
+            formData.append('image', imageInput.files[0]);
+          }
+
+          try {
+            const token = localStorage.getItem('token');
+            const response = await fetch('/api/posts', {
+              method: 'POST',
+              headers: {
+                'Authorization': `Bearer ${token}`
+              },
+              body: formData
+            });
+
+            const data = await response.json();
+            if (!response.ok) throw new Error(data.message || 'Failed to create post');
+
+            if (data.success) {
+              if (window.showToast) window.showToast('Post published successfully!', 'success');
+              setTimeout(() => {
+                window.location.href = 'index.html';
+              }, 1000);
+            }
+          } catch (error) {
+            if (window.showToast) window.showToast(error.message, 'error');
+          }
+        });
+      }
+    });
+  </script>
+</body>
+</html>

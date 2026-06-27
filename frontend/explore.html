@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Explore | ConnectHub</title>
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+  <div class="app-container">
+    <!-- Left Sidebar -->
+    <aside class="left-sidebar">
+      <div>
+        <div class="logo-container">
+          <i class="fa-solid fa-circle-nodes"></i>
+          <span class="logo-text">ConnectHub</span>
+        </div>
+
+        <nav>
+          <ul class="nav-links">
+            <li class="nav-item" id="nav-home">
+              <a href="index.html">
+                <i class="fa-solid fa-house"></i>
+                <span>Home</span>
+              </a>
+            </li>
+            <li class="nav-item" id="nav-explore">
+              <a href="explore.html">
+                <i class="fa-solid fa-compass"></i>
+                <span>Explore</span>
+              </a>
+            </li>
+            <li class="nav-item" id="nav-create-post">
+              <a href="create-post.html">
+                <i class="fa-solid fa-circle-plus"></i>
+                <span>Create Post</span>
+              </a>
+            </li>
+            <li class="nav-item" id="nav-notifications">
+              <a href="#" onclick="event.preventDefault(); window.showToast('Notifications: No new notifications.', 'info');">
+                <i class="fa-solid fa-bell"></i>
+                <span>Notifications</span>
+              </a>
+            </li>
+            <li class="nav-item" id="nav-messages">
+              <a href="#" onclick="event.preventDefault(); window.showToast('Messages: Inbox is empty.', 'info');">
+                <i class="fa-solid fa-envelope"></i>
+                <span>Messages</span>
+              </a>
+            </li>
+            <li class="nav-item" id="nav-bookmarks">
+              <a href="#" onclick="event.preventDefault(); if (window.loadFeed) { window.loadFeed('bookmarks'); document.querySelectorAll('.nav-links .nav-item').forEach(el=>el.classList.remove('active')); document.getElementById('nav-bookmarks').classList.add('active'); if(document.querySelector('.feed-title')) document.querySelector('.feed-title').textContent = 'Bookmarks'; } else { window.location.href = 'index.html?feed=bookmarks'; }">
+                <i class="fa-solid fa-bookmark"></i>
+                <span>Bookmarks</span>
+              </a>
+            </li>
+            <li class="nav-item" id="nav-profile">
+              <a href="profile.html">
+                <i class="fa-solid fa-user"></i>
+                <span>Profile</span>
+              </a>
+            </li>
+            <li class="nav-item" id="nav-settings">
+              <a href="#" onclick="event.preventDefault(); if (window.openProfileEditModal) { window.openProfileEditModal(); } else { window.showToast('Settings: Account options are up to date.', 'info'); }">
+                <i class="fa-solid fa-gear"></i>
+                <span>Settings</span>
+              </a>
+            </li>
+            <li class="nav-item">
+              <a href="#" id="logout-btn">
+                <i class="fa-solid fa-right-from-bracket"></i>
+                <span>Logout</span>
+              </a>
+            </li>
+          </ul>
+        </nav>
+      </div>
+
+      <div class="sidebar-user">
+        <img id="sidebar-user-avatar" src="uploads/default-avatar.png" alt="User avatar">
+        <div class="sidebar-user-info">
+          <div class="user-name" id="sidebar-user-name">Loading...</div>
+          <div class="user-handle" id="sidebar-user-handle">@loading</div>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Main Content Area -->
+    <main class="main-feed-container">
+      <div class="feed-header">
+        <h1 class="feed-title">Explore</h1>
+        
+        <!-- Live Search Bar -->
+        <div class="search-widget" style="margin-bottom: 20px;">
+          <i class="fa-solid fa-magnifying-glass"></i>
+          <input type="text" class="global-search-input" placeholder="Search users by name or username...">
+        </div>
+      </div>
+
+      <!-- Search Results List -->
+      <div class="search-results-list" id="search-results-list">
+        <p style="color: var(--text-muted); font-size: 14px; text-align: center; padding: 24px;">
+          Search for ConnectHub users by name or username.
+        </p>
+      </div>
+    </main>
+
+    <!-- Right Sidebar -->
+    <aside class="right-sidebar">
+      <!-- Suggested Users Widget -->
+      <div class="widget-card">
+        <h3 class="widget-title">Who to follow</h3>
+        <div class="suggested-users-list" id="suggested-users-list">
+          <!-- Populated dynamically -->
+        </div>
+      </div>
+
+      <!-- Trending Widget -->
+      <div class="widget-card">
+        <h3 class="widget-title">Trending for you</h3>
+        <ul class="hashtags-list" id="hashtags-list">
+          <!-- Populated dynamically -->
+        </ul>
+      </div>
+
+      <!-- Activity Widget -->
+      <div class="widget-card">
+        <h3 class="widget-title">Recent Activity</h3>
+        <div class="activity-list" id="activity-list">
+          <!-- Populated dynamically -->
+        </div>
+      </div>
+    </aside>
+  </div>
+
+  <!-- Mobile Bottom Navigation Bar -->
+  <div class="mobile-nav-bar">
+    <a href="index.html" class="mobile-nav-item">
+      <i class="fa-solid fa-house"></i>
+      <span>Home</span>
+    </a>
+    <a href="explore.html" class="mobile-nav-item active">
+      <i class="fa-solid fa-compass"></i>
+      <span>Explore</span>
+    </a>
+    <a href="create-post.html" class="mobile-nav-item">
+      <i class="fa-solid fa-circle-plus"></i>
+      <span>Create</span>
+    </a>
+    <a href="profile.html" class="mobile-nav-item">
+      <i class="fa-solid fa-user"></i>
+      <span>Profile</span>
+    </a>
+    <a href="#" id="logout-btn-mobile" class="mobile-nav-item">
+      <i class="fa-solid fa-right-from-bracket"></i>
+      <span>Logout</span>
+    </a>
+  </div>
+
+  <!-- Scripts -->
+  <script src="js/api.js"></script>
+  <script src="js/auth.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>

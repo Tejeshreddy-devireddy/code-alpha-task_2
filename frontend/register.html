@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Register | ConnectHub</title>
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body class="auth-page">
+  <div class="auth-card">
+    <div class="auth-header">
+      <i class="fa-solid fa-circle-nodes"></i>
+      <h1>ConnectHub</h1>
+      <p>Create a new account to get started</p>
+    </div>
+
+    <form id="register-form">
+      <div class="auth-form-group">
+        <label for="name">Full Name</label>
+        <input type="text" id="name" placeholder="Enter your full name" required>
+      </div>
+
+      <div class="auth-form-group">
+        <label for="username">Username</label>
+        <input type="text" id="username" placeholder="Enter a unique username" required>
+      </div>
+
+      <div class="auth-form-group">
+        <label for="email">Email Address</label>
+        <input type="email" id="email" placeholder="Enter your email address" required>
+      </div>
+
+      <div class="auth-form-group">
+        <label for="password">Password</label>
+        <input type="password" id="password" placeholder="Min. 6 characters" required>
+      </div>
+
+      <div class="auth-error-msg" id="error-msg"></div>
+
+      <button type="submit" class="auth-submit-btn">Register</button>
+    </form>
+
+    <div class="auth-footer">
+      <p>Already have an account? <a href="login.html">Log In</a></p>
+    </div>
+  </div>
+
+  <!-- Load core routing scripts -->
+  <script src="js/api.js"></script>
+  <script src="js/auth.js"></script>
+</body>
+</html>
